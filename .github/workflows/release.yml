@@ -33,7 +33,7 @@ jobs:
     environment: release
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
 
       - name: Derive VERSION and pre-release flag
         id: meta
@@ -47,13 +47,13 @@ jobs:
           fi
 
       - name: Install Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@v4.3.1
 
       - name: Install crane
         uses: imjasonh/setup-crane@v0.4
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@v3.9.1
 
       - name: Log in to GHCR
         run: |
@@ -143,7 +143,7 @@ jobs:
             "templates_${VERSION}_checksums.txt"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v2.6.2
         with:
           files: |
             dist/release/templates_*.json
@@ -155,7 +155,7 @@ jobs:
 
       - name: Create deps app token
         id: deps-app
-        uses: actions/create-github-app-token@v2
+        uses: actions/create-github-app-token@v2.2.2
         with:
           app-id: ${{ vars.PODPLANE_DEPS_APP_ID }}
           private-key: ${{ secrets.PODPLANE_DEPS_APP_PRIVATE_KEY }}
