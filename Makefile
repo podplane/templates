@@ -16,9 +16,7 @@ help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*?## "} /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} /^[a-zA-Z_-]+:.*?## / {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 setup: ## Install git hooks
-	@mkdir -p .git/hooks
-	@printf '%s\n' '#!/usr/bin/env bash' 'set -eo pipefail' 'echo "Running pre-commit checks..."' 'make precommit' 'echo "Pre-commit checks passed."' > .git/hooks/pre-commit
-	@chmod +x .git/hooks/pre-commit
+	@ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 	@echo "Installed .git/hooks/pre-commit"
 
 fmt: ## Format JSON files
