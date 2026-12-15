@@ -53,7 +53,7 @@ jobs:
         uses: imjasonh/setup-crane@v0.7
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3.9.1
+        uses: sigstore/cosign-installer@v4.1.4
 
       - name: Log in to GHCR
         run: |
