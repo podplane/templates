@@ -143,7 +143,7 @@ jobs:
             "templates_${VERSION}_checksums.txt"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@v3.1.0
         with:
           files: |
             dist/release/templates_*.json
@@ -155,7 +155,7 @@ jobs:
 
       - name: Create deps app token
         id: deps-app
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           app-id: ${{ vars.PODPLANE_DEPS_APP_ID }}
           private-key: ${{ secrets.PODPLANE_DEPS_APP_PRIVATE_KEY }}
